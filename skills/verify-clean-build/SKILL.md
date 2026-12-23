@@ -18,6 +18,14 @@ Identify the source checkout, trusted revision, supported toolchain, locked depe
 3. Run the pinned install and documented CI sequence there. Record tool versions, command exit codes, test counts and the artifact manifest. Stop on the first failed prerequisite. Never copy missing modules or generated assets from the working tree.
 4. Verify checksums from the directory expected by the manifest. Compare the listed paths with the actual output tree. Report excluded files separately and flag unexplained omissions. Compare only outputs built with equivalent settings.
 
+For UTF-8 SHA-256 lists in the usual two-space or binary-marker format, run the [manifest checker](scripts/check_manifest.py) from this skill folder with Python 3.9+. Pass the output directory and a relative manifest name.
+
+```sh
+python3 scripts/check_manifest.py "$build" checksums.txt
+```
+
+Exit 0 means all covered files matched. Exit 1 identifies missing, modified or unlisted files. Exit 2 means the check could not run reliably. The manifest itself is excluded. Only use `--exclude file` for a documented unlisted output. Keep file lists private. A matching manifest alone cannot establish the source revision.
+
 ## Verdict
 
 Report the SHA, isolation method, commands, verified outputs and first failure. A missing fixture is a build failure. An unavailable dependency registry leaves the build unverified. Do not deploy the result.
