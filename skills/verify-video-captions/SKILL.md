@@ -16,7 +16,7 @@ Use the final local video and its matching UTF-8 WebVTT file. The bundled checke
 Set `video` and `captions` to absolute paths. From this skill's directory, use FFprobe and Python 3.9 or later to run the [timing checker](scripts/check_captions.py).
 
 ```sh
-duration=$(ffprobe -v error -show_entries format=duration \
+duration=$(ffprobe -v error -protocol_whitelist file -show_entries format=duration \
   -of default=noprint_wrappers=1:nokey=1 "$video") &&
 python3 scripts/check_captions.py "$captions" "$duration"
 ```
