@@ -59,3 +59,20 @@ class CatalogTests(unittest.TestCase):
         link.unlink()
         link.write_text("synthetic")
         self.catalog("--write")
+
+    def test_private_patterns_in_resources_are_rejected_without_echoing(self):
+        fixture = self.folder / "example.md"
+        for value in ["synthetic@example.invalid", "/home/synthetic/data",
+                      "C:\\Users\\synthetic\\data", "-----BEGIN PRIVATE KEY-----"]:
+            with self.subTest(value=value):
+                fixture.write_text(value)
+                self.assertNotIn(value, self.catalog("--write", ok=False))
+
+    def test_scripts_need_instructions_and_catalog_links(self):
+        scripts = self.folder / "scripts"
+        scripts.mkdir()
+        (scripts / "demo.py").write_text("print('sample')")
+        self.catalog("--write", ok=False)
+        self.entry.write_text(self.entry.read_text() + "[Run](scripts/demo.py)\n")
+        self.catalog("--write")
+        self.assertIn("skills/check-example/scripts/demo.py", (self.root / "CATALOG.md").read_text())

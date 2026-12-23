@@ -1,6 +1,20 @@
-# OpenDoers Skills
+# Everyday AI Skills
+
+OpenDoers develops small agent skills for repeatable tasks. This collection focuses on testing AI features, checking data exports, preparing product demos and verifying software releases.
 
 [Browse the catalog](CATALOG.md) to find a procedure by the outcome you need. Each folder under `skills/` contains an English `SKILL.md` with the inputs, steps, decision criteria and a worked example. Keep its helper files with it.
+
+## Try a standalone script
+
+From the repository root, run this in Bash or Zsh with Python 3.9 or later. The example compares two versions of a fictional inventory record.
+
+```sh
+python3 skills/test-backup-roundtrip/scripts/compare_records.py \
+  <(printf '%s' '[{"id":1,"count":0}]') \
+  <(printf '%s' '[{"count":0,"id":1}]')
+```
+
+This prints `All records match`. Replace the second zero with `null` to see a mismatch and exit code 1. The checker reports the difference without printing field names or values.
 
 ## Try one skill
 
@@ -23,8 +37,8 @@ ruby scripts/catalog.rb
 python3 -B -m unittest discover -s tests
 ```
 
-The catalog check reads skill metadata, required sections and local resource links. Tests exercise catalog failures and the plain WebVTT checker. Both commands work offline. Inspecting actual video files also requires FFmpeg and FFprobe. Follow [the maintenance guide](AGENTS.md) to add a skill or update the generated catalog.
+The catalog links directly to bundled scripts. It checks metadata, required sections, resource links and common signs of private data in skill files. Review content manually for identifying details that pattern checks can miss. The test suite uses synthetic fixtures and local Git repositories. Both commands work offline. Inspecting actual video files also requires FFmpeg and FFprobe. Follow [the maintenance guide](AGENTS.md) to add a skill or update the generated catalog.
 
-## Status
+## Scope
 
-This collection is under local review. Skills describe procedures and confer no access to user data or services. Review the actual tools and permissions before use. Publication and reuse terms are pending owner approval.
+Skills describe procedures and confer no access to user data or services. Review the tools and permissions before use. No license has been selected for this collection.

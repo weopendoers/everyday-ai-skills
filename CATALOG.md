@@ -1,4 +1,4 @@
-# OpenDoers Skills catalog
+# Everyday AI Skills catalog
 
 28 skills. Choose one by the result you need.
 
@@ -6,7 +6,7 @@
 
 ## AI reliability
 
-- [audit-ai-request-payload](skills/audit-ai-request-payload/SKILL.md) — Compare the outbound fields and recipients of one AI operation against the user’s disclosure and sharing choices.
+- [audit-ai-request-payload](skills/audit-ai-request-payload/SKILL.md) — Compare the outbound fields and recipients of one AI operation against the user’s disclosure and sharing choices. [check_payload.py](skills/audit-ai-request-payload/scripts/check_payload.py)
 - [test-ai-context-isolation](skills/test-ai-context-isolation/SKILL.md) — Verify that a model receives only the selected records, time window and conversation history when context changes.
 - [test-ai-output-validation](skills/test-ai-output-validation/SKILL.md) — Test whether malformed or contradictory structured model replies can change application data before validation.
 - [test-ai-request-deduplication](skills/test-ai-request-deduplication/SKILL.md) — Test whether concurrent triggers, reloads or lost acknowledgments cause duplicate AI work for a single user intent.
@@ -14,7 +14,7 @@
 
 ## Application testing
 
-- [test-backup-roundtrip](skills/test-backup-roundtrip/SKILL.md) — Verify an application backup by restoring synthetic records into an empty instance and checking field fidelity and repeat import behavior.
+- [test-backup-roundtrip](skills/test-backup-roundtrip/SKILL.md) — Verify an application backup by restoring synthetic records into an empty instance and checking field fidelity and repeat import behavior. [compare_records.py](skills/test-backup-roundtrip/scripts/compare_records.py)
 - [test-concurrent-edit-conflicts](skills/test-concurrent-edit-conflicts/SKILL.md) — Test how two disconnected writers reconcile different changes to the same field after reconnecting in opposite orders.
 - [test-deletion-conflicts](skills/test-deletion-conflicts/SKILL.md) — Check whether concurrent deletes or a delete racing an offline edit cause a record to reappear or vanish unexpectedly.
 - [test-legacy-data-upgrade](skills/test-legacy-data-upgrade/SKILL.md) — Rehearse a storage upgrade from a trusted earlier release and check recovery after an interrupted migration.
@@ -24,22 +24,22 @@
 ## Data ownership
 
 - [audit-credential-storage](skills/audit-credential-storage/SKILL.md) — Trace where one application credential persists and check whether its storage and removal match the selected retention option.
-- [audit-data-portability](skills/audit-data-portability/SKILL.md) — Check whether a user can recover the meaning and relationships of exported records outside the original application.
+- [audit-data-portability](skills/audit-data-portability/SKILL.md) — Check whether a user can recover the meaning and relationships of exported records outside the original application. [check_csv_links.py](skills/audit-data-portability/scripts/check_csv_links.py)
 - [map-user-data-flow](skills/map-user-data-flow/SKILL.md) — Trace one data category through creation, storage, transfer and deletion for a specified application workflow.
 
 ## Product demonstrations
 
 - [audit-tutorial-accuracy](skills/audit-tutorial-accuracy/SKILL.md) — Check the labels, step order and promised results of one written tutorial against a specified application revision.
 - [create-fictional-demo-data](skills/create-fictional-demo-data/SKILL.md) — Create deterministic fictional records for one interactive demo, including expected values before and after a user action.
-- [verify-video-captions](skills/verify-video-captions/SKILL.md) — Check plain WebVTT cues against a final video's duration and the timing of the actions they describe.
-- [verify-video-export](skills/verify-video-export/SKILL.md) — Check the streams, frame count, duration and complete decoding of a local video export against a delivery specification.
+- [verify-video-captions](skills/verify-video-captions/SKILL.md) — Check plain WebVTT cues against a final video's duration and the timing of the actions they describe. [check_captions.py](skills/verify-video-captions/scripts/check_captions.py)
+- [verify-video-export](skills/verify-video-export/SKILL.md) — Check the streams, frame count, duration and complete decoding of a local video export against a delivery specification. [check_video.py](skills/verify-video-export/scripts/check_video.py)
 - [write-walkthrough-shot-list](skills/write-walkthrough-shot-list/SKILL.md) — Turn one demonstrated product task into a timed shot list with capture states, visible actions and evidence of completion.
 
 ## Release engineering
 
 - [archive-release-evidence](skills/archive-release-evidence/SKILL.md) — Turn existing build, deployment and live check evidence into one dated private release record with precise recovery targets.
-- [review-outgoing-commits](skills/review-outgoing-commits/SKILL.md) — List the commits a proposed branch push would send, flag unrelated work and identify deployment triggers before publishing.
-- [verify-clean-build](skills/verify-clean-build/SKILL.md) — Rebuild a specific trusted Git revision in isolation to catch reliance on local files, uncommitted changes or undeclared dependencies.
+- [review-outgoing-commits](skills/review-outgoing-commits/SKILL.md) — List the commits a proposed branch push would send, flag unrelated work and identify deployment triggers before publishing. [review_outgoing.py](skills/review-outgoing-commits/scripts/review_outgoing.py)
+- [verify-clean-build](skills/verify-clean-build/SKILL.md) — Rebuild a specific trusted Git revision in isolation to catch reliance on local files, uncommitted changes or undeclared dependencies. [check_manifest.py](skills/verify-clean-build/scripts/check_manifest.py)
 - [verify-live-release](skills/verify-live-release/SKILL.md) — Check whether a deployed web application serves the reviewed build at specified public entry points after deployment.
 
 ## Skill maintenance
