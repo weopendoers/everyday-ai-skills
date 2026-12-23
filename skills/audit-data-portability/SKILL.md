@@ -18,6 +18,14 @@ Use a synthetic dataset, the documented export scope, the exported files and any
 3. Reconstruct one relationship and one calculation using only the files and documentation. Check field types, units, encoding, time offsets, attachment references and identifier stability across files.
 4. Reconcile omissions against the advertised scope. Separate excluded categories from unexplained losses.
 
+For a required single-column relationship, run the [CSV link checker](scripts/check_csv_links.py) from this skill folder with Python 3.9 or later. Supply the parent file and primary key, then the child file and foreign key.
+
+```sh
+python3 scripts/check_csv_links.py receipts.csv id items.csv receipt_id
+```
+
+Use nonempty UTF-8 comma-separated exports with headers. Header matching ignores case and surrounding spaces. Ambiguous headers are rejected. Keys must be nonblank and match exactly, including leading zeros. Multiple items may reference one receipt. Exit codes are 0 for valid links, 1 for key violations and 2 for unusable inputs. Diagnostics count data records from one, excluding the header. Check omitted rows and incorrect but valid links against the original fixture separately.
+
 ## Verdict
 
 Report the downstream task, recoverable fields, ambiguous fields, missing records and required external services. An application-specific backup may restore correctly while leaving independent use unverified.
