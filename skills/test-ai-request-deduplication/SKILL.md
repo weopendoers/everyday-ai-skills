@@ -15,7 +15,7 @@ Use a synthetic account, two clients sharing the relevant state, a controllable 
 
 1. Count transport attempts, accepted jobs and committed results separately. Only simulate provider deduplication if the integration actually supports it.
 2. Run once to establish the baseline. Reset the fixture. Hold both clients immediately before claiming the same job, then release them together. Also double-submit in one client.
-3. Accept a job at the mock provider but drop the acknowledgment. Reload the client, advance past its retry interval and replay the trigger. Inspect pending state and any reconciliation attempts.
+3. Reset both clients and the provider ledger. Accept one fresh job at the mock provider but drop the acknowledgment. Reload the client, advance past its retry interval and replay the trigger. Inspect pending state and any reconciliation attempts.
 4. Submit a genuinely new intent with the same text. Verify that duplicate suppression does not swallow it.
 
 ## Verdict
