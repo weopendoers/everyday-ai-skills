@@ -41,4 +41,10 @@ The catalog links directly to bundled scripts. It checks metadata, required sect
 
 ## Scope
 
-Skills describe procedures and confer no access to user data or services. Review the tools and permissions before use. No license has been selected for this collection.
+Skills describe procedures and confer no access to user data or services. Review the tools and permissions before use.
+
+## License
+
+Copyright (c) 2026 OpenDoers. Licensed under the [MIT License](LICENSE).
+
+When copying an individual skill or script, include the [license file](LICENSE) with it.
