@@ -9,18 +9,25 @@ metadata:
 
 ## Inputs
 
-Use the checkout, intended change, source commit, push remote and full destination branch. This is a read-only review. Keep credentials out of displayed URLs.
+Use the checkout, intended change, source commit and independently confirmed destination details. Keep the review read-only and the path list private.
 
 ## Procedure
 
 1. Resolve the source to a full commit ID. Check both fetch and push destinations locally against the intended owner and repository. Stop on unexpected or multiple destinations.
-2. Obtain the exact target ref from the authorized remote. A cached tracking ref alone leaves the result unverified. Distinguish a confirmed new branch from a failed lookup. For a new branch, identify the agreed base before listing its changes.
-3. With both commits available, run `git merge-base --is-ancestor "$base" "$source"` and `git log --oneline "$base..$source"`. Inspect merge parents, the net diff and intermediate commits for unrelated paths or private material, including files deleted later.
+2. Require current evidence of the exact target tip. A cached tracking ref alone leaves the result unverified. For a new branch in an existing repository, use the agreed base and label the result a comparison against that base.
+3. Run the [offline helper](scripts/review_outgoing.py) with Python 3.9+ from the checkout. Set `skill` to this skill folder's absolute path. Use full local commit IDs. Substitute `--empty-remote` for the target only when the destination is confirmed empty.
+
+   ```sh
+   python3 "$skill/scripts/review_outgoing.py" "$target" "$source"
+   ```
+
+   Review every listed commit and compare the combined path list with the net diff. It includes intermediate reversions and differences against every merge parent. Inspect file contents privately for unrelated or sensitive material.
+
 4. Check active push workflows and branch filters for publication side effects. Record whether the target moved during review.
 
 ## Verdict
 
-Return source and target IDs, included changes, unrelated commits, divergence and deployment effects. Mark unresolved evidence as unknown. A clean review grants no push permission. Recheck the remote tip before a separate push.
+Exit 0 indicates compatible local history, 1 a divergent or behind source and 2 insufficient evidence. The helper highlights changed GitHub workflow paths. Unchanged automation can still deploy. Return source and target IDs, unrelated changes, divergence and deployment effects. Mark unresolved evidence as unknown. A clean review grants no push permission. Recheck the remote tip before a separate push.
 
 ## Example
 
