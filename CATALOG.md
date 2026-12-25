@@ -14,7 +14,7 @@
 
 ## Application testing
 
-- [coordinate-parallel-sessions](skills/coordinate-parallel-sessions/SKILL.md) — Coordinate separate Codex chats or authorized subagents on one software change and verify the combined revision, including when only one participant can run a required check.
+- [coordinate-parallel-sessions](skills/coordinate-parallel-sessions/SKILL.md) — Plan and supervise parallel work on one software change, keep independent Codex chats verifiable and resumable, and test the combined revision.
 - [test-backup-roundtrip](skills/test-backup-roundtrip/SKILL.md) — Verify an application backup by restoring synthetic records into an empty instance and checking field fidelity and repeat import behavior. [compare_records.py](skills/test-backup-roundtrip/scripts/compare_records.py)
 - [test-concurrent-edit-conflicts](skills/test-concurrent-edit-conflicts/SKILL.md) — Test how two disconnected writers reconcile different changes to the same field after reconnecting in opposite orders.
 - [test-deletion-conflicts](skills/test-deletion-conflicts/SKILL.md) — Check whether concurrent deletes or a delete racing an offline edit cause a record to reappear or vanish unexpectedly.
