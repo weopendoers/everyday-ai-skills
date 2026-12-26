@@ -1,9 +1,18 @@
 # frozen_string_literal: true
 
 require 'yaml'
+require 'uri'
 
 abort 'Usage: ruby scripts/catalog.rb [--write]' unless [[], ['--write']].include?(ARGV)
 Dir.chdir(File.expand_path('..', __dir__))
+
+# Single-line inline destinations, with an optional Markdown title.
+INLINE_LINK = /
+  \]\([ \t]*
+  (?:<([^<>\r\n]+)>|((?:[^()<>\r\n]|\([^()\r\n]*\))+?))
+  (?:[ \t]+(?:"[^"\r\n]*"|'[^'\r\n]*'|\([^()\r\n]*\)))?
+  [ \t]*\)
+/x
 
 def review_files(folder)
   Dir.glob("#{folder}/**/*", File::FNM_DOTMATCH).each do |file|
@@ -47,15 +56,20 @@ def read_skill(folder)
     abort "Missing #{title} in #{path}" if !content || content.last == title || content.last.strip.empty?
   end
   abort "Unfinished content in #{path}" if text.include?('[TODO')
-  body.scan(/\]\(([^)\s]+)\)/).flatten.each do |link|
+  resources = []
+  body.scan(INLINE_LINK) do |bracketed, plain|
+    link = bracketed || plain
     next if link.start_with?('https://', '#')
-    target = File.join(folder, link.split('#').first)
+    relative = URI::DEFAULT_PARSER.unescape(link.split(/[?#]/, 2).first)
+    abort "Invalid resource path in #{path}" if relative.include?("\0") || relative.start_with?('/')
+    target = File.join(folder, relative)
     abort "Missing or external resource in #{path}" unless File.file?(target) &&
       File.realpath(target).start_with?(File.realpath(folder) + '/')
+    resources << target
   end
   scripts = Dir.glob("#{folder}/scripts/*.py").sort
   scripts.each do |script|
-    abort "Document each helper in #{path}" unless body.include?("](scripts/#{File.basename(script)})")
+    abort "Document each helper in #{path}" unless resources.include?(script)
   end
   [category, name, description.strip, path, scripts]
 rescue Psych::Exception
@@ -69,7 +83,7 @@ lines = ['# Everyday AI Skills catalog', '', "#{entries.size} skills. Choose one
 entries.group_by(&:first).sort.each do |category, group|
   lines.push('', "## #{category}", '')
   group.each do |_, name, description, path, scripts|
-    links = scripts.map { |s| " [#{File.basename(s)}](#{s})" }.join
+    links = scripts.map { |s| " [#{File.basename(s)}](#{URI::DEFAULT_PARSER.escape(s, %r{[^\w./-]})})" }.join
     lines << "- [#{name}](#{path}) — #{description}#{links}"
   end
 end

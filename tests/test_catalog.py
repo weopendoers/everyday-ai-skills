@@ -60,6 +60,22 @@ class CatalogTests(unittest.TestCase):
         link.write_text("synthetic")
         self.catalog("--write")
 
+    def test_resource_paths_with_spaces_titles_and_fragments(self):
+        original = self.entry.read_text()
+        for link in ['<sample file.md> "Example"', "sample%20file.md#test 'Example'",
+                     'sample file.md', 'missing.md "Helper (local)"', 'missing.md (Helper)']:
+            with self.subTest(link=link):
+                self.entry.write_text(original + f"[Fixture]({link}) [Section](#test)\n")
+                self.assertIn("Missing or external", self.catalog("--write", ok=False))
+        (self.folder / "sample file.md").write_text("synthetic")
+        self.entry.write_text(original + '[A](<sample file.md> "Example") '
+                              "[B](sample%20file.md#test 'Example') [C](https://example.org/)\n")
+        self.catalog("--write")
+        self.entry.write_text(original + '[Outside](%2E%2E/%2E%2E/scripts/catalog.rb "Helper")\n')
+        self.assertIn("Missing or external", self.catalog("--write", ok=False))
+        self.entry.write_text(original + '[Invalid](sample%00.md)\n')
+        self.assertIn("Invalid resource path", self.catalog("--write", ok=False))
+
     def test_private_patterns_in_resources_are_rejected_without_echoing(self):
         fixture = self.folder / "example.md"
         for value in ["synthetic@example.invalid", "/home/synthetic/data",
@@ -76,3 +92,9 @@ class CatalogTests(unittest.TestCase):
         self.entry.write_text(self.entry.read_text() + "[Run](scripts/demo.py)\n")
         self.catalog("--write")
         self.assertIn("skills/check-example/scripts/demo.py", (self.root / "CATALOG.md").read_text())
+        self.entry.write_text(self.entry.read_text().replace("(scripts/demo.py)", '(scripts/demo.py "Run")'))
+        self.catalog()
+        (scripts / "with space.py").write_text("print('sample')")
+        self.entry.write_text(self.entry.read_text() + "[Run](<scripts/with space.py>)\n")
+        self.catalog("--write")
+        self.assertIn("scripts/with%20space.py", (self.root / "CATALOG.md").read_text())

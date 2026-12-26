@@ -37,7 +37,9 @@ ruby scripts/catalog.rb
 python3 -B -m unittest discover -s tests
 ```
 
-The catalog links directly to bundled scripts. It checks metadata, required sections, resource links and common signs of private data in skill files. Review content manually for identifying details that pattern checks can miss. The test suite uses synthetic fixtures and local Git repositories. Both commands work offline. Inspecting actual video files also requires FFmpeg and FFprobe. Follow [the maintenance guide](AGENTS.md) to add a skill or update the generated catalog.
+The catalog links directly to bundled scripts. It checks metadata, required sections, resource links and common signs of private data in skill files. Use single-line inline links to resources inside the skill folder. Wrap paths containing spaces in angle brackets or encode spaces as `%20`. Optional link titles are supported. Review content manually for identifying details that pattern checks can miss.
+
+The test suite uses synthetic fixtures and local Git repositories. Both commands work offline. Inspecting actual video files also requires FFmpeg and FFprobe. Follow [the maintenance guide](AGENTS.md) to add a skill or update the generated catalog.
 
 ## Scope
 
