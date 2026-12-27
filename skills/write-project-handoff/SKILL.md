@@ -9,20 +9,20 @@ metadata:
 
 ## Inputs
 
-Identify the project, current lead, desired outcome, applicable instructions, active work, last verified revision, available receipts and authorized documentation location. Use existing project records where possible. If edits are outside scope, return a draft.
+Identify the project, current lead, goal, applicable instructions, active work, last verified revision, available receipts and authorized documentation location. Reuse project records where possible. Return a draft if edits are outside scope.
 
 ## Procedure
 
-1. Inspect the actual checkout, branch, revision, index, working changes and relevant worktrees. Distinguish the last verified artifact, current source, outstanding edits and confirmed remote state. Mark anything unavailable or in motion with its last observation. Preserve other people's work.
-2. Record the current priority, acceptance conditions, decisions that constrain the next step and important failed approaches. Link to their authoritative records. Keep the entry point short enough to use after an interruption.
-3. Identify the active lead and each unfinished assignment, including the owner, permitted write scope, dependencies, last handoff and review still owed. Use resumable references only in an approved private record. Distinguish queued tasks from active writers. Do not start replacement sessions or transfer control by writing a document.
-4. Reconcile consequential actions against available evidence. For each pending charge, grant, upload or release, record the intended target, last known state, a safe receipt reference and how to check it without replay. Keep unknown outcomes open. Omit secrets, private content, access links and raw provider responses.
-5. Give the first safe action, working directory, prerequisites and expected result. Provide a stop condition if the state differs. List remaining blockers with the smallest way to resolve each. State which actions still need authorization.
-6. Recheck shared paths before writing. Update only owned sections. Read the entry point back and follow its links. Check that later edits have not invalidated the snapshot. Identify the revision the checks covered without trying to embed a document's own future commit ID.
+1. **Inspect.** Check the actual checkout, branch, revision, index, working changes and relevant worktrees. Distinguish last verified artifact, current source, outstanding edits and confirmed remote state. Mark unavailable or changing items with their last observation. Preserve others’ work.
+2. **Orient.** Keep the restart entry short. Record current priority, acceptance conditions, decisions constraining the next step and important failed approaches. Link authoritative records.
+3. **Record ownership.** Identify the active lead. For each unfinished assignment, list owner, permitted write scope, dependencies, last handoff and pending review. Separate queued tasks from active writers. Keep resumable references only in approved private records. Never start replacement sessions or transfer control by documenting work.
+4. **Reconcile.** Check consequential actions against evidence. For each pending charge, grant, upload or release, record intended target, last known state, safe receipt reference and verification without replay. Keep unknown outcomes open. Omit secrets, private content, access links and raw provider responses.
+5. **Resume.** Give the first safe action, working directory, prerequisites, expected result and stop condition for unexpected state. List blockers, the smallest resolution for each and actions still requiring authorization.
+6. **Verify.** Recheck shared paths before writing. Update only owned sections. Reread the entry, follow links and check for later edits invalidating the snapshot. Name the tested revision without predicting the document’s own future commit ID.
 
 ## Verdict
 
-Return the checkpoint or draft, its observation point and any unresolved discrepancies. A useful handoff lets the successor decide what can proceed, what must wait and who owns it. Flag unknowns explicitly. Independent recovery remains unverified until someone else follows the record.
+Return the checkpoint or draft, observation point and unresolved discrepancies. Make clear what can proceed, what must wait and who owns it. Flag unknowns explicitly. Independent recovery stays unverified until someone else follows the record.
 
 ## Example
 

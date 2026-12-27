@@ -9,19 +9,19 @@ metadata:
 
 ## Inputs
 
-Use a disposable profile with two tabs sharing a preference store, fictional data, a controllable delay between an eligibility check and a later write, and an isolated receiver. Identify the sharing purpose, the withdrawal control and which activity should remain available after withdrawal. Do not use a live analytics account.
+Use a disposable profile, two tabs sharing a preference store, fictional data, a controllable delay between eligibility check and write, and an isolated receiver. Never use a live analytics account. Identify the sharing purpose, withdrawal control and activities that should remain available.
 
 ## Procedure
 
-1. Start with sharing off. Exercise the action in both tabs. Confirm the receiver is quiet. Enable sharing once, repeat and confirm the expected request arrives. Without this positive control, silence is ambiguous.
-2. In one tab, pause the next optional task after it reads permission but before it writes progress or begins transmission. Withdraw permission in the other tab. Observe its confirmation and the durable choice. Note requests that started before withdrawal separately.
-3. Release the paused task. Observe both the stored permission and receiver. Repeat with an old callback waiting for a lock, and with withdrawal between the last check and a progress write. Check whether a stale snapshot can restore permission even when this particular send was dropped.
-4. Reload both tabs and perform the ordinary action again. Verify that sharing stays off and the user's work is intact. If possible, block preference removal and repeat withdrawal. Look for a visible warning and a retry path. Restore storage and retry in the disposable profile.
-5. Repeat with the task still paused when a new grant is made after withdrawal. Give the old action and a fresh action different fictional labels. Release the task and check that only the fresh action can start a send. If the service supports multiple levels, repeat with a narrower grant. Include any late eligibility response or first-run setup write. Keep consent to future actions separate from authorization of queued work.
+1. **Establish a control.** With sharing off, try the action in both tabs. Confirm receiver silence. Enable sharing once and repeat. Confirm the expected request arrives. Otherwise silence is ambiguous.
+2. **Withdraw.** In one tab pause the next optional task after it reads permission, before writing progress or transmitting. Withdraw in the other tab. Check confirmation and durable choice. Record already-started requests separately.
+3. **Resume.** Release the task. Check saved permission and receiver. Repeat with an old callback awaiting a lock, then with withdrawal between the last check and a progress write. Check for stale permission restoration even if the send was dropped.
+4. **Restart.** Reload both tabs and repeat the ordinary action. Verify sharing stays off and work remains intact. If possible, block preference removal and withdraw again. Check for a visible warning and retry path. Restore storage and retry in the disposable profile.
+5. **Grant again.** Repeat withdrawal, keeping the task paused through a new grant. Give old and fresh actions distinct fictional labels. Release the task. Only the fresh action may start a send. Repeat with a narrower grant if supported. Include late eligibility responses and first-run setup writes. Permission for future actions does not authorize queued work.
 
 ## Verdict
 
-Report the ordering, saved choice, attempts started after withdrawal, receiver evidence, restart state and any unavailable checks. Fail if a stale task reauthorizes itself, an optional request starts while permission is off, an old action is replayed under a later grant, or the UI confirms removal while the grant remains usable. Pass a tested case only with an effective positive control, verified revocation and preserved core work. Mark unobserved cases unverified. A simulated interleaving does not establish behavior in a real browser.
+Report event order, saved choice, attempts started after withdrawal, receiver evidence, restart state and unavailable checks. Fail on stale self-authorization, an optional request starting while permission is off, replay under a later grant or UI confirmation that a still-usable grant was removed. Pass a tested case only with an effective positive control, verified revocation and preserved core work. Mark unobserved cases unverified. Simulated interleavings cannot establish real browser behavior.
 
 ## Example
 

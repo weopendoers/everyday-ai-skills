@@ -9,20 +9,20 @@ metadata:
 
 ## Inputs
 
-The study owner needs a candidate build, a user goal, the intended starting state, authorized test materials, safety limits and an independent tester. Record whether the tester is a person or an agent. Keep the evaluation plan private. A participant who has read the solution, implementation or prior findings can still do a directed check.
+The study owner needs a candidate build, user goal, intended starting state, authorized materials, safety limits and an independent tester. Record whether each tester is human or an agent. Keep the evaluation plan private. Anyone familiar with the solution, implementation or prior findings can still do directed checks.
 
 ## Procedure
 
-1. Before testing, fix the success criteria, stopping conditions, relevant devices and required repetitions. Pin the candidate for each wave. Decide what counts as help and where the clock starts and stops.
-2. Give each fresh tester only the ordinary entry point, user situation, goal, safe materials and safety boundaries. Omit routes to the answer, expected actions and other participants' findings. Check for inherited context. Arrange participants only within existing authorization.
-3. Verify the starting state separately. A fresh profile may still use a returning account. First enrollment needs an authorized identity with no prior use or grant. An invited account tests invited enrollment only. Never share credentials. Record who performs any protected step.
-4. Let the tester personally operate and visually inspect the rendered product in the permitted environment. Observe the full unaided attempt before asking follow-ups. Capture the first choice, visible response, hesitation, backtracking, elapsed time, help and exact endpoint. Use sanitized first-hand evidence. Stop at safety limits. Preserve the unaided endpoint even if help follows.
-5. Ask what happened, what persisted or left the device and what the tester would do next. Probe wording, layout, focus and recovery after recording the initial outcome. Vary relevant experience, input method and device across fresh trials. Label emulation.
-6. After a change, separate the reporter's directed recheck from fresh trials on the new candidate. Keep the previous outcomes.
+1. **Plan.** Before testing, fix success criteria, stopping conditions, devices, repetitions, what counts as help and when timing starts and stops. Pin each wave’s build.
+2. **Brief.** Arrange participants within authorization. Check inherited context. Give fresh testers only the ordinary entry point, user situation, goal, safe materials and safety limits. Omit solution paths, expected actions and others’ findings.
+3. **Check the start separately.** A fresh profile may use a returning account. First enrollment requires an authorized identity without prior use or grant. Invitations test only invited enrollment. Never share credentials. Record who performs protected steps.
+4. **Observe.** The tester must personally operate and visually inspect the rendered product in the permitted environment. Watch the full unaided attempt before follow-ups. Record sanitized first-hand evidence of the first choice, visible response, hesitation, backtracking, elapsed time, help and exact endpoint. Stop at safety limits. Preserve the unaided endpoint even after help.
+5. **Follow up.** After recording the outcome, ask what happened, what persisted or left the device and what the tester would do next. Probe wording, layout, focus and recovery. Vary relevant experience, input methods and devices across fresh trials. Label emulation.
+6. **Retest.** Separate the reporter’s directed recheck from fresh trials on a changed build. Preserve prior outcomes.
 
 ## Verdict
 
-For each goal and build, give unaided successes over assigned trials, with assisted, declined, stuck, failed and blocked attempts visible. Apply the agreed threshold only to eligible evidence. Missing direct control or visual access blocks a hands-on check. A relay, script or shared capture can support a separate finding. Count only the stages actually exercised. Agent trials cannot establish human success rates.
+Per goal and build, report unaided successes over assigned trials, showing assisted, declined, stuck, failed and blocked attempts. Apply the agreed threshold only to eligible evidence. Missing direct control or visual access blocks hands-on checks. Relays, scripts or shared captures can support separate findings. Count only exercised stages. Agent trials cannot establish human success rates.
 
 ## Example
 

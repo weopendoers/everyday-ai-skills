@@ -9,11 +9,11 @@ metadata:
 
 ## Inputs
 
-Use the final local video and its matching UTF-8 WebVTT file. The bundled checker accepts plain cues with optional identifiers and NOTE blocks. Use a format-aware validator for styled or positioned tracks.
+Use the final local video and its matching UTF-8 WebVTT file. The checker accepts plain cues with optional identifiers and NOTE blocks. Use a format-aware validator for styled or positioned tracks.
 
 ## Procedure
 
-Set `video` and `captions` to absolute paths. From this skill's directory, use FFprobe and Python 3.9 or later to run the [timing checker](scripts/check_captions.py).
+Set `video` and `captions` to absolute paths. Run the [timing checker](scripts/check_captions.py) from this skill’s directory with FFprobe and Python 3.9+.
 
 ```sh
 duration=$(ffprobe -v error -protocol_whitelist file -show_entries format=duration \
@@ -21,9 +21,11 @@ duration=$(ffprobe -v error -protocol_whitelist file -show_entries format=durati
 python3 scripts/check_captions.py "$captions" "$duration"
 ```
 
-1. Check the reported cue count and last end time. Silence after the last cue can be intentional. Review overlapping cues in playback for obscured text.
-2. Play the final cut with captions enabled. Compare each action cue with the control, result or sound it describes. Check readable display time and obstruction of important controls.
-3. Record any discrepancy by cue number and time range. Keep script findings and playback observations separate.
+The Python checker exits 0 on accepted timing, including overlap warnings, or 2 on rejected input such as unsupported settings or out-of-bounds times.
+
+1. Check cue count and latest end time. Silence after the last cue can be intentional. Review overlapping cues in playback for obscured text.
+2. Play the final cut with captions enabled. Match each action cue to its control, result or sound. Check that captions stay visible long enough to read and leave important controls unobstructed.
+3. Record discrepancies by cue number and time range. Separate script findings from playback observations.
 
 ## Verdict
 
