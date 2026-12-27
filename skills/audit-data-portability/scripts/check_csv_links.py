@@ -20,9 +20,10 @@ def keys(path, column, role):
             headers = [header_name(h) for h in next(reader, [])]
             if not headers or "" in headers or len(set(headers)) != len(headers):
                 raise InvalidExport(f"{role} header is empty or ambiguous.")
-            if header_name(column) not in headers:
+            requested_header = header_name(column)
+            if requested_header not in headers:
                 raise InvalidExport(f"{role} key column is missing.")
-            index = headers.index(header_name(column))
+            index = headers.index(requested_header)
             count = 0
             for count, row in enumerate(reader, 1):
                 if len(row) != len(headers):

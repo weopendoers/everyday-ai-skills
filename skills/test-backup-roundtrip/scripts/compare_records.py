@@ -46,8 +46,9 @@ def kind(value):
 
 
 def difference(left, right, path):
-    if kind(left) != kind(right):
-        return f"{path} changed from {kind(left)} to {kind(right)}"
+    left_kind, right_kind = kind(left), kind(right)
+    if left_kind != right_kind:
+        return f"{path} changed from {left_kind} to {right_kind}"
     if isinstance(left, dict):
         for position, (field, value) in enumerate(left.items(), 1):
             location = f"{path} / field {position}"
@@ -67,7 +68,7 @@ def difference(left, right, path):
             if issue:
                 return issue
     elif left != right:
-        return f"{path} changed {kind(left)} value"
+        return f"{path} changed {left_kind} value"
     return None
 
 
